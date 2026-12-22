@@ -1,12 +1,11 @@
 import Fraction from '../../core/Fraction';
+import { fromBigInt, toBigIntParts } from '../../helper/exact';
 import { toFraction } from '../../helper/toFraction';
 import { InputType } from '../../types/arithmetic.types';
 
-
 export function multiply(fraction1: InputType, fraction2: InputType): Fraction {
-    const fractionA = toFraction(fraction1);
-    const fractionB = toFraction(fraction2);
-    const numerator = fractionA.getNumerator * fractionB.getNumerator;
-    const denominator = fractionA.getDenominator * fractionB.getDenominator;
-  return new Fraction(`${numerator}/${denominator}`);
+    const [numeratorA, denominatorA] = toBigIntParts(toFraction(fraction1));
+    const [numeratorB, denominatorB] = toBigIntParts(toFraction(fraction2));
+
+    return fromBigInt(numeratorA * numeratorB, denominatorA * denominatorB);
 }
