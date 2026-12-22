@@ -105,42 +105,42 @@ describe('toSkew', () => {
     it('renders positive proper fraction as span', () => {
       const fraction = new Fraction(1, 2);
       const result = removeWhitespace(toSkewModule.toSkew(fraction));
-      const expected = removeWhitespace(`<span aria-label="1 over 2">1&frasl;2</span>`);
+      const expected = removeWhitespace(`<span role="img" aria-label="1 over 2">1&frasl;2</span>`);
       expect(result).toBe(expected);
     });
 
     it('renders positive improper fraction as mixed number in span', () => {
       const fraction = new Fraction(3, 2);
       const result = removeWhitespace(toSkewModule.toSkew(fraction));
-      const expected = removeWhitespace(`<span aria-label="1 and 1 over 2">1&nbsp;1&frasl;2</span>`);
+      const expected = removeWhitespace(`<span role="img" aria-label="1 and 1 over 2">1&nbsp;1&frasl;2</span>`);
       expect(result).toBe(expected);
     });
 
     it('renders fraction with negative numerator in span', () => {
       const fraction = new Fraction(-1, 2);
       const result = removeWhitespace(toSkewModule.toSkew(fraction));
-      const expected = removeWhitespace(`<span aria-label="negative 1 over 2">-1&frasl;2</span>`);
+      const expected = removeWhitespace(`<span role="img" aria-label="negative 1 over 2">-1&frasl;2</span>`);
       expect(result).toBe(expected);
     });
 
     it('renders fraction with negative denominator in span', () => {
       const fraction = new Fraction(1, -2);
       const result = removeWhitespace(toSkewModule.toSkew(fraction));
-      const expected = removeWhitespace(`<span aria-label="negative 1 over 2">-1&frasl;2</span>`);
+      const expected = removeWhitespace(`<span role="img" aria-label="negative 1 over 2">-1&frasl;2</span>`);
       expect(result).toBe(expected);
     });
 
     it('renders fraction with both negative numerator and denominator in span', () => {
       const fraction = new Fraction(-3, -2);
       const result = removeWhitespace(toSkewModule.toSkew(fraction));
-      const expected = removeWhitespace(`<span aria-label="1 and 1 over 2">1&nbsp;1&frasl;2</span>`);
+      const expected = removeWhitespace(`<span role="img" aria-label="1 and 1 over 2">1&nbsp;1&frasl;2</span>`);
       expect(result).toBe(expected);
     });
 
     it('renders negative improper fraction as mixed number in span', () => {
       const fraction = new Fraction(-5, 2);
       const result = removeWhitespace(toSkewModule.toSkew(fraction));
-      const expected = removeWhitespace(`<span aria-label="negative 2 and 1 over 2">-2&nbsp;1&frasl;2</span>`);
+      const expected = removeWhitespace(`<span role="img" aria-label="negative 2 and 1 over 2">-2&nbsp;1&frasl;2</span>`);
       expect(result).toBe(expected);
     });
   });

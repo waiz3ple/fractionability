@@ -1,3 +1,4 @@
+import { FractionError } from '../../core/errors';
 import { toFraction } from '../../helper/toFraction';
 import { InputType } from '../../types/arithmetic.types';
 
@@ -6,7 +7,7 @@ export function toMixedNumber(fraction: InputType): string {
 
   // Handle division by zero (should be prevented by Fraction constructor)
   if (denominator === 0) {
-    throw new Error('Denominator cannot be zero');
+    throw new FractionError('Denominator cannot be zero');
   }
 
   // Normalize sign: ensure denominator is positive

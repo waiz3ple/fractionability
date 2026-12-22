@@ -39,7 +39,7 @@ export function toSkew(fraction: Fraction): string {
              <mn>${absDenominator}</mn>
            </mfrac>
          </math>`
-      : `<span aria-label="${getAriaLabel(fraction)}">
+      : `<span role="img" aria-label="${getAriaLabel(fraction)}">
            ${isNegativeFraction ? '-' : ''}${whole}&nbsp;${remainder}&frasl;${absDenominator}
          </span>`;
   } else if (whole > 0 && remainder === 0) {
@@ -58,29 +58,57 @@ export function toSkew(fraction: Fraction): string {
            <mn>${absDenominator}</mn>
          </mfrac>
        </math>`
-    : `<span aria-label="${getAriaLabel(fraction)}">
+    : `<span role="img" aria-label="${getAriaLabel(fraction)}">
          ${isNegativeFraction && absNumerator !== 0 ? '-' : ''}${absNumerator}&frasl;${absDenominator}
        </span>`;
 }
 
-// Helper function to check for bevelled support
+let bevelledSupport: boolean | undefined;
+
+/**
+ * Whether this browser actually draws `<mfrac bevelled="true">` as a slanted fraction.
+ * The attribute is not part of MathML Core, so some browsers accept it and still
+ * draw a stacked fraction. A bevelled fraction sets its parts side by side, so it
+ * is wider than the stacked one: measure both and compare.
+ * The answer is cached after the first successful measurement.
+ */
 export function supportsBevelled(): boolean {
+  if (bevelledSupport !== undefined) return bevelledSupport;
+  // Nothing to measure outside a browser, or before <body> exists; ask again later.
+  if (typeof document === 'undefined' || !document.body) return false;
+
+  let container: HTMLElement | undefined;
   try {
     const mathmlNS = "http://www.w3.org/1998/Math/MathML";
-    const mathml = document.createElementNS(mathmlNS, "math");
-    const mfrac = document.createElementNS(mathmlNS, "mfrac");
-    mfrac.setAttribute("bevelled", "true");
-    mathml.appendChild(mfrac);
-    document.body.appendChild(mathml);
-    const isSupported = mfrac.getAttribute("bevelled") === "true";
-    document.body.removeChild(mathml);
-    return isSupported;
+    const buildFraction = (bevelled: boolean): Element => {
+      const math = document.createElementNS(mathmlNS, "math");
+      const mfrac = document.createElementNS(mathmlNS, "mfrac");
+      if (bevelled) mfrac.setAttribute("bevelled", "true");
+      for (const digit of ["1", "2"]) {
+        const mn = document.createElementNS(mathmlNS, "mn");
+        mn.textContent = digit;
+        mfrac.appendChild(mn);
+      }
+      math.appendChild(mfrac);
+      return mfrac;
+    };
+
+    container = document.createElement("div");
+    container.setAttribute("aria-hidden", "true");
+    container.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none";
+    const stacked = buildFraction(false);
+    const bevelled = buildFraction(true);
+    container.appendChild(stacked.parentNode!);
+    container.appendChild(bevelled.parentNode!);
+    document.body.appendChild(container);
+
+    const stackedWidth = stacked.getBoundingClientRect().width;
+    const bevelledWidth = bevelled.getBoundingClientRect().width;
+    bevelledSupport = stackedWidth > 0 && bevelledWidth > stackedWidth;
   } catch (e) {
-    return false;
+    bevelledSupport = false;
+  } finally {
+    container?.remove();
   }
-} 
-
-
-
-
-
+  return bevelledSupport;
+}

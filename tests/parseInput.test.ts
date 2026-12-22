@@ -38,6 +38,24 @@ describe('parseInput', () => {
     expect(parseInput(Math.PI)).toEqual({ numerator: 80143857, denominator: 25510582 });
   });
 
+  test('parses terminating decimals with larger magnitudes exactly', () => {
+    expect(parseInput('62.008')).toEqual({ numerator: 7751, denominator: 125 });
+    expect(parseInput(62.008)).toEqual({ numerator: 7751, denominator: 125 });
+    expect(parseInput('98.153')).toEqual({ numerator: 98153, denominator: 1000 });
+    expect(parseInput(98.153)).toEqual({ numerator: 98153, denominator: 1000 });
+    expect(parseInput('12.34')).toEqual({ numerator: 617, denominator: 50 });
+    expect(parseInput(123456.789)).toEqual({ numerator: 123456789, denominator: 1000 });
+    expect(parseInput(-62.008)).toEqual({ numerator: -7751, denominator: 125 });
+    expect(parseInput('-98.153')).toEqual({ numerator: -98153, denominator: 1000 });
+    expect(parseInput(5.333333333333333)).toEqual({ numerator: 16, denominator: 3 });
+  });
+
+  test('reads decimal strings with many significant digits from their digits', () => {
+    expect(parseInput('79467484.9793')).toEqual({ numerator: 794674849793, denominator: 10000 });
+    expect(parseInput('-165830.695331')).toEqual({ numerator: -165830695331, denominator: 1000000 });
+    expect(parseInput('0.3333333333333333')).toEqual({ numerator: 1, denominator: 3 });
+  });
+
   // Negative input tests
   test('parses negative percentages correctly', () => {
     expect(parseInput('-50%')).toEqual({ numerator: -50, denominator: 100 });

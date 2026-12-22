@@ -31,3 +31,6 @@ dist-ssr
 #test
 coverage
 *.test.js
+
+# TypeScript incremental build cache
+*.tsbuildinfo

@@ -189,6 +189,31 @@ console.log(interest.toDecimal()); // 35
 - `fraction(value)`: Creates a `Fraction` instance.
 - `isEqual(f1, f2)`: Checks fraction equality.
 - `isProper(fraction)`: Tests if a fraction is proper.
+- `FractionError`: The error class thrown for invalid input, division by zero, and results too large to hold exactly.
+
+### Accepted Input
+- Whole numbers and decimals: `2`, `0.75`, `'.5'`, `'1e-3'`
+- Fractions and mixed numbers: `'3/4'`, `'1/-2'`, `'1 1/2'`
+- Percentages and ratios: `'12.5%'`, `'2:3'`
+- A leading `+` or `-` and surrounding spaces are allowed.
+
+Decimal strings are read digit by digit (`'62.008'` → `7751/125`). Strings with more than 15 significant digits, and numbers computed from a division (`1 / 3`), are matched to the simplest fraction they represent (`1/3`).
+
+### Expressions
+`evaluate()` supports `+ - * /` (also `:`, `×`, `÷`), parentheses, and a leading minus (`'-(1/2)'`). A fraction written without spaces is one operand, so `'3/4 / 1/2'` is `3/2`; a longer chain such as `'1/2/3/4'` divides left to right (`1/24`). Anything it cannot read throws a `FractionError` rather than being skipped.
+
+### Exactness
+Arithmetic is exact. If a numerator or denominator would exceed `Number.MAX_SAFE_INTEGER`, the operation throws a `FractionError` instead of returning a rounded fraction.
+
+```javascript
+const { fraction, FractionError } = require('fractionability');
+
+try {
+  fraction('abc');
+} catch (error) {
+  if (error instanceof FractionError) console.log(error.message); // 'Invalid input format: abc'
+}
+```
 
 ### Chainable Methods
 - `.add(value)`: Adds a fraction.
@@ -200,7 +225,7 @@ console.log(interest.toDecimal()); // 35
 - `.toDecimal()`: Returns a decimal value.
 - `.toStack()`: Returns vertical MathML for accessible display (e.g., `<math aria-label="3 over 4"><mfrac><mn>3</mn><mn>4</mn></mfrac></math>`).
 - `.toMathML()`: Returns standard MathML (for backward compatibility, same as `toStack()`).
-- `.toSkew()`: Returns a slanted, diagonal fraction, prioritizing MathML with `bevelled="true"` if supported, or an accessible HTML/CSS fallback.
+- `.toSkew()`: Returns a slanted, diagonal fraction: MathML with `bevelled="true"` where the browser actually draws it, otherwise an accessible `<span role="img" aria-label="…">` fallback.
 
 ---
 

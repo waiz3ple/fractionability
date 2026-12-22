@@ -31,6 +31,13 @@ describe('divide function', () => {
         expect(result.getDenominator).toBe(1);
     });
 
+    test('divides by a negative divisor', () => {
+        expect(divide(1, -8).toString()).toBe('-1/8');
+        expect(divide('1/2', '-1/3').toString()).toBe('-3/2');
+        expect(divide('-1/2', '-1/3').toString()).toBe('3/2');
+        expect(divide(-6, -3).toString()).toBe('2');
+    });
+
     test('divides improper fractions', () => {
         const result = divide('7/4', '5/2');
         expect(result.getNumerator).toBe(7);
