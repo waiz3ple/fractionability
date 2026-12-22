@@ -1,3 +1,4 @@
+import { FractionError } from '../core/errors';
 import Fraction from '../core/Fraction';
 import { isNegative } from './isNegative';
 
@@ -10,7 +11,7 @@ export function getAriaLabel(fraction: Fraction): string {
   const numerator = fraction.getNumerator;
   const denominator = fraction.getDenominator;
 
-  if (denominator === 0) throw new Error('Denominator cannot be zero');
+  if (denominator === 0) throw new FractionError('Denominator cannot be zero');
 
   // Normalize denominator to positive (move sign to numerator)
   let absNumerator = Math.abs(numerator);

@@ -1,3 +1,4 @@
+import { FractionError } from '../core/errors';
 import Fraction from '../core/Fraction';
 import { gcd } from '../helper/gcd';
 import { parseInput } from '../helper/parseInput';
@@ -15,7 +16,7 @@ export function simplify(fraction: Fraction | InputType): { numerator: number; d
   }
 
   if (den === 0) {
-    throw new Error('Denominator cannot be zero');
+    throw new FractionError('Denominator cannot be zero');
   }
 
   // Simplify using GCD
@@ -28,6 +29,8 @@ export function simplify(fraction: Fraction | InputType): { numerator: number; d
     num = -num;
     den = -den;
   }
+  // Never keep a negative zero
+  if (num === 0) num = 0;
 
   return { numerator: num, denominator: den };
 }

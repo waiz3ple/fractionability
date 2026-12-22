@@ -1,4 +1,5 @@
 import { parseInput } from '../helper/parseInput';
+import { FractionError } from './errors';
 import { add } from '../methods/arithmetic/add';
 import { simplify } from '../methods/simplify';
 import { toDecimal } from '../methods/toDecimal';
@@ -16,13 +17,16 @@ import { toString } from './../methods/toString';
     private denominator: number;
 
     constructor(value: number | string, denominator?: number) {
-    if (typeof value === 'number' && denominator !== undefined) {
+    if (denominator !== undefined) {
       // Handle numeric numerator/denominator pair
-      if (!Number.isInteger(value) || !Number.isInteger(denominator)) {
-        throw new Error('Numerator and denominator must be integers');
+      if (typeof value !== 'number' || !Number.isInteger(value) || !Number.isInteger(denominator)) {
+        throw new FractionError('Numerator and denominator must be integers');
+      }
+      if (!Number.isSafeInteger(value) || !Number.isSafeInteger(denominator)) {
+        throw new FractionError('Numerator and denominator are too large to represent exactly');
       }
       if (denominator === 0) {
-        throw new Error('Denominator cannot be zero');
+        throw new FractionError('Denominator cannot be zero');
       }
         this.numerator = value;
         this.denominator = denominator;

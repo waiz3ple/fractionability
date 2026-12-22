@@ -1,3 +1,4 @@
+import { FractionError } from '../core/errors';
 import Fraction from '../core/Fraction';
 
 export function toString(fraction: Fraction): string {
@@ -5,7 +6,7 @@ export function toString(fraction: Fraction): string {
   const denominator = fraction.getDenominator;
 
  if (denominator === 0) {
-      throw new Error('Denominator cannot be zero');
+      throw new FractionError('Denominator cannot be zero');
     }
 
     const isNegative = numerator < 0 !== denominator < 0;
