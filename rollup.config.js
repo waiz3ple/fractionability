@@ -11,18 +11,21 @@ export default [
       {
         file: 'dist/index.js',
         format: 'esm',
+        exports: 'named',
         sourcemap: true,
       },
       {
         file: 'dist/index.cjs',
         format: 'cjs',
+        exports: 'named',
         sourcemap: true,
       },
     ],
     plugins: [
       resolve(),
       commonjs(),
-      typescript({ tsconfig: './tsconfig.json' }),
+      // Types come from the dts build below; don't emit per-file (and per-test) declarations
+      typescript({ tsconfig: './tsconfig.json', declaration: false, include: ['src/**/*.ts'] }),
     ],
   },
   // Type definitions
